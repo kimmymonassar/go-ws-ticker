@@ -92,7 +92,7 @@ func wsClient() {
 	for {
 		select {
 		case <-done:
-			return
+			log.Fatal("connection lost")
 		case t := <-ticker.C:
 			fmt.Printf("new tick: " + t.String());
 			if err != nil {
