@@ -123,8 +123,5 @@ func wsClient() {
 }
 
 func main() {
-	API_KEY := getEnvVariable("API_KEY")
-
-	fmt.Printf(API_KEY + "\n")
-	wsClient();
+	wsClient()
 }
