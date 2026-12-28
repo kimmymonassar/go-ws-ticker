@@ -53,9 +53,6 @@ func wsClient() {
 	flag.Parse()
 	log.SetFlags(0)
 
-	interrupt := make(chan os.Signal, 1)
-	signal.Notify(interrupt, os.Interrupt)
-
 	u := url.URL{Scheme: "wss", Host: *addr, Path: "/ws/btcusdt@aggTrade"}
 	addrGiven := false
 	flag.Visit(func(f *flag.Flag) { addrGiven = addrGiven || f.Name == "addr" })
@@ -73,6 +70,10 @@ func wsClient() {
 		log.Fatal("dial:", err)
 	}
 	defer c.Close()
+
+	// Only from here on, so that Ctrl+C ends the program at once while it connects.
+	interrupt := make(chan os.Signal, 1)
+	signal.Notify(interrupt, os.Interrupt)
 
 	done := make(chan struct{})
 
