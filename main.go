@@ -54,6 +54,15 @@ func wsClient() {
 	signal.Notify(interrupt, os.Interrupt)
 
 	u := url.URL{Scheme: "wss", Host: *addr, Path: "/ws/btcusdt@aggTrade"}
+	addrGiven := false
+	flag.Visit(func(f *flag.Flag) { addrGiven = addrGiven || f.Name == "addr" })
+	if wsURL := getEnvVariable("WS_URL"); wsURL != "" && !addrGiven {
+		parsed, err := url.Parse(wsURL)
+		if err != nil || parsed.Host == "" {
+			log.Fatalf("WS_URL %q is not a URL such as wss://stream.binance.com:9443", wsURL)
+		}
+		u.Scheme, u.Host = parsed.Scheme, parsed.Host
+	}
 	log.Printf("connecting to %s", u.String())
 
 	c, _, err := websocket.DefaultDialer.Dial(u.String(), nil)
