@@ -98,7 +98,7 @@ func wsClient() {
 		case <-done:
 			log.Fatal("connection lost")
 		case t := <-ticker.C:
-			fmt.Printf("new tick: " + t.String());
+			fmt.Printf("new tick: %s\n", t.String())
 			if err != nil {
 				log.Println("write:", err)
 				return
