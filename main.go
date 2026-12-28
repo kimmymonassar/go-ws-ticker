@@ -26,23 +26,26 @@ func getEnvVariable(key string) string {
 }
 
 type ResponseData struct {
-	eventType string `json:"e"`
-	eventTime int `json:"E"`
-	symbol string `json:"s"`
-	aggregateTradeId int `json:"a"`
-	price string `json:"p"`
-	quantity string `json:"q"`
-	firstTradeId int `json:"f"`
-	lastTradeId int `json:"l"`
-	tradeTime int `json:"T"`
-	isBuyerMarketMaker bool `json:"m"`
-	ignore bool `json:"M"`
+	EventType string `json:"e"`
+	EventTime int `json:"E"`
+	Symbol string `json:"s"`
+	AggregateTradeId int `json:"a"`
+	Price string `json:"p"`
+	Quantity string `json:"q"`
+	FirstTradeId int `json:"f"`
+	LastTradeId int `json:"l"`
+	TradeTime int `json:"T"`
+	IsBuyerMarketMaker bool `json:"m"`
+	Ignore bool `json:"M"`
 }
 
 func parseJsonData(data []byte) {
 	var responseData ResponseData
-	json.Unmarshal(data, &responseData)
-	fmt.Printf("%+v\n", string(data))
+	if err := json.Unmarshal(data, &responseData); err != nil {
+		log.Println("parse:", err)
+		return
+	}
+	fmt.Printf("%+v\n", responseData)
 }
 
 func wsClient() {
