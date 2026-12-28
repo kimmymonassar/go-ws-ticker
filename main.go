@@ -17,8 +17,9 @@ import (
 func getEnvVariable(key string) string {
 	err := godotenv.Load(".env")
 
-	if err != nil {
-		log.Fatalf("Could not load .env file")
+	// A missing .env file is fine: the variable may be set in the environment.
+	if err != nil && !os.IsNotExist(err) {
+		log.Fatalf("Could not load .env file: %v", err)
 	}
 
 	return os.Getenv(key)
